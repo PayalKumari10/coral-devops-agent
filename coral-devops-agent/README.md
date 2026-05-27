@@ -1,36 +1,198 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔍 DevOps Intelligence Agent
 
-## Getting Started
+> Find production root cause in 10 seconds using Coral SQL + AI.
 
-First, run the development server:
+![Coral](https://img.shields.io/badge/Powered%20By-Coral-blue)
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![Hackathon](https://img.shields.io/badge/Pirates%20of%20Coral--bean-2026-orange)
+
+---
+
+## 🚀 Live Demo
+
+[View Live Demo](YOUR_VERCEL_LINK)
+
+## 🎥 Demo Video
+
+[Watch Demo](YOUR_YOUTUBE_LINK)
+
+---
+
+## 🔴 Problem
+
+When production systems fail, engineers waste hours switching between tools:
+
+- GitHub → checking recent PRs
+- Sentry → analyzing errors
+- Slack → reading incident discussions
+
+This slows down debugging during critical incidents.
+
+---
+
+## ✅ Solution
+
+DevOps Intelligence Agent combines:
+
+- GitHub pull requests
+- Sentry production errors
+- Slack incident discussions
+
+using **Coral SQL joins** and generates instant AI-powered root cause analysis.
+
+### Workflow
+
+```text
+User Question
+   ↓
+Coral SQL Query Layer
+   ↓
+GitHub + Sentry + Slack
+   ↓
+LLM Analysis
+   ↓
+Root Cause Explanation
+```
+
+---
+
+## 🪸 Example Coral SQL Query
+
+```sql
+SELECT
+  g.title AS pr_title,
+  s.title AS error_title,
+  s.level,
+  sl.text AS slack_message
+FROM github.pull_requests g
+JOIN sentry.issues s
+  ON s.first_seen >= g.merged_at
+JOIN slack.messages sl
+  ON sl.channel = 'incidents'
+WHERE s.level = 'error'
+ORDER BY s.first_seen DESC
+LIMIT 10;
+```
+
+Coral automatically handles:
+
+- Authentication
+- Pagination
+- Schema learning
+- Cross-source joins
+- Caching
+
+---
+
+## 🏗️ Tech Stack
+
+| Technology                | Purpose                  |
+| ------------------------- | ------------------------ |
+| Coral                     | Cross-source SQL queries |
+| Next.js 14                | Frontend + API routes    |
+| Tailwind CSS              | UI styling               |
+| Anthropic Claude / Gemini | AI incident analysis     |
+| Vercel                    | Deployment               |
+
+---
+
+## ⚡ Features
+
+- Natural language incident investigation
+- Cross-source SQL joins
+- AI-generated root cause analysis
+- Real-time production debugging workflow
+- Clean DevOps dashboard UI
+
+---
+
+## 📦 Installation
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+cd YOUR_REPO
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Install Coral
+
+#### Mac/Linux
+
+```bash
+curl -fsSL https://withcoral.com/install.sh | sh
+```
+
+#### Windows
+
+Download Coral from:
+https://github.com/withcoral/coral/releases
+
+---
+
+### 4. Connect Sources
+
+```bash
+coral source add --interactive github
+coral source add --interactive sentry
+coral source add --interactive slack
+```
+
+---
+
+### 5. Add Environment Variables
+
+Create `.env.local`
+
+```env
+ANTHROPIC_API_KEY=your_api_key
+```
+
+---
+
+### 6. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏴‍☠️ Hackathon Submission
 
-## Learn More
+Built for:
+**Pirates of the Coral-bean Hackathon 2026**
 
-To learn more about Next.js, take a look at the following resources:
+Track:
+**Enterprise Agent**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built by:
+**Payal Kumari (Solo Builder)**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🤖 AI Usage Disclosure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project used AI tools including ChatGPT and Claude for:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- brainstorming
+- architecture planning
+- debugging help
+- documentation assistance
+
+All implementation, integration, testing, and customization were done by the project author.
+
+---
+
+## 📄 License
+
+MIT License © 2026 Payal Kumari
