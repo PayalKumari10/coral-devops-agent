@@ -9,9 +9,11 @@
 ---
 
 ## 🚀 Live Demo
+
 [View Live Demo](YOUR_VERCEL_LINK)
 
 ## 🎥 Demo Video
+
 [Watch Demo](YOUR_YOUTUBE_LINK)
 
 ---
@@ -57,15 +59,15 @@ Root Cause Explanation
 ## 🪸 Example Coral SQL Query
 
 ```sql
-SELECT 
+SELECT
   g.title AS pr_title,
   s.title AS error_title,
   s.level,
   sl.text AS slack_message
 FROM github.pull_requests g
-JOIN sentry.issues s 
+JOIN sentry.issues s
   ON s.first_seen >= g.merged_at
-JOIN slack.messages sl 
+JOIN slack.messages sl
   ON sl.channel = 'incidents'
 WHERE s.level = 'error'
 ORDER BY s.first_seen DESC
@@ -73,6 +75,7 @@ LIMIT 10;
 ```
 
 Coral automatically handles:
+
 - Authentication
 - Pagination
 - Schema learning
@@ -83,13 +86,13 @@ Coral automatically handles:
 
 ## 🏗️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Coral | Cross-source SQL queries |
-| Next.js 14 | Frontend + API routes |
-| Tailwind CSS | UI styling |
-| Anthropic Claude / Gemini | AI incident analysis |
-| Vercel | Deployment |
+| Technology                | Purpose                  |
+| ------------------------- | ------------------------ |
+| Coral                     | Cross-source SQL queries |
+| Next.js 14                | Frontend + API routes    |
+| Tailwind CSS              | UI styling               |
+| Anthropic Claude / Gemini | AI incident analysis     |
+| Vercel                    | Deployment               |
 
 ---
 
@@ -121,11 +124,13 @@ npm install
 ### 3. Install Coral
 
 #### Mac/Linux
+
 ```bash
 curl -fsSL https://withcoral.com/install.sh | sh
 ```
 
 #### Windows
+
 Download Coral from:
 https://github.com/withcoral/coral/releases
 
@@ -178,6 +183,7 @@ Built by:
 ## 🤖 AI Usage Disclosure
 
 This project used AI tools including ChatGPT and Claude for:
+
 - brainstorming
 - architecture planning
 - debugging help
