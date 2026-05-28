@@ -56,11 +56,20 @@ Root Cause Explanation
 
 ---
 
-## 🪸 Example Coral SQL Query
+## 🪸 Coral SQL Queries Used
 
+### Query 1 — Working App Query
 ```sql
-SELECT
-  g.title AS pr_title,
+SELECT p.title, i.title, i.level
+FROM github.pulls p
+JOIN sentry.issues i ON i.org = 'coderarmy'
+WHERE p.owner = 'PayalKumari10'
+LIMIT 10
+```
+
+### Query 2 — Full 3-Source JOIN
+```sql
+SELECT g.title AS pr_title,
   s.title AS error_title,
   s.level,
   sl.text AS slack_message
@@ -71,7 +80,7 @@ JOIN slack.messages sl
   ON sl.channel = 'incidents'
 WHERE s.level = 'error'
 ORDER BY s.first_seen DESC
-LIMIT 10;
+LIMIT 10
 ```
 
 Coral automatically handles:
@@ -111,8 +120,8 @@ Coral automatically handles:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/PayalKumari10/coral-devops-agent.git
+cd coral-devops-agent
 ```
 
 ### 2. Install Dependencies
